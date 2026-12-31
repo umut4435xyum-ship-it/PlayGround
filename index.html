@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#090a0d">
+  <title>The Last Inheritance</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game" aria-label="The Last Inheritance game">
+    <canvas id="view" aria-label="First person game view"></canvas>
+    <div class="grain"></div><div class="vignette"></div>
+    <header class="topbar"><div class="brand"><span class="brand-mark">✣</span><span>THE LAST<br><b>INHERITANCE</b></span></div><div id="chapter">BLACKTHORN ESTATE <i> / </i> 01</div><button id="pause" aria-label="Pause">Ⅱ</button></header>
+    <section id="title-screen" class="screen visible">
+      <div class="title-copy"><div class="eyebrow">A FIRST-PERSON SURVIVAL HORROR</div><h1>THE LAST<br><em>INHERITANCE</em></h1><p>Some bloodlines are not meant to end.</p><button id="begin" class="primary">ENTER THE ESTATE <span>↗</span></button><div class="title-note">HEADPHONES RECOMMENDED <span>•</span> AUTOSAVE ENABLED</div></div>
+      <div class="title-meta"><span>AN INTERACTIVE STORY</span><span>01 — THE HOUSE THAT REMEMBERS</span></div>
+    </section>
+    <section id="intro-card" class="story-card hidden"><div class="eyebrow">A LETTER, FOUND IN THE RAIN</div><p id="story-text"></p><button id="story-continue" class="text-button">CONTINUE <span>→</span></button></section>
+    <div class="hud">
+      <div class="objective"><span class="eyebrow">CURRENT OBJECTIVE</span><div id="objective-text">Find a way into the estate</div></div>
+      <div id="prompt" class="prompt hidden"><span class="keycap">E</span><span id="prompt-text">Interact</span></div>
+      <div class="bottom-left"><div class="status-row"><span class="eyebrow">VITALS</span><span id="health-label">STEADY</span></div><div class="meter"><i id="health-meter"></i></div><div class="status-row battery-row"><span class="eyebrow">LANTERN</span><span id="battery-label">82%</span></div><div class="meter battery"><i id="battery-meter"></i></div></div>
+      <div class="bottom-right"><div class="sigils"><span class="eyebrow">FAMILY SEALS</span><div><i class="seal" data-seal="0">I</i><i class="seal" data-seal="1">II</i><i class="seal" data-seal="2">III</i></div></div><button id="journal-button" class="icon-button" aria-label="Open journal">▤</button><button id="lamp-button" class="icon-button" aria-label="Toggle lantern">◉</button></div>
+      <div id="toast" class="toast"></div><div id="crosshair">·</div>
+      <div id="damage-flash"></div>
+    </div>
+    <div id="journal" class="modal hidden"><div class="modal-panel"><button class="close" data-close>×</button><div class="eyebrow">FIELD NOTES / 1891</div><h2>What the house keeps</h2><div id="journal-content"><p>The letter is damp. The ink has run into the paper like old veins.</p><blockquote>“To the last of my blood: the front door knows your name. Three seals were taken from the family rooms. Bring them to the entrance. Do not follow the singing.”</blockquote><p class="muted">A portrait has been torn from the frame. Someone has written beneath it: <em>There were always two.</em></p></div><div class="journal-footer">BLACKTHORN FAMILY ARCHIVE <span>PAGE 01</span></div></div></div>
+    <div id="pause-screen" class="screen hidden"><div class="pause-panel"><div class="eyebrow">THE HOUSE IS LISTENING</div><h2>PAUSED</h2><button id="resume" class="primary">RETURN TO THE HOUSE</button><div class="setting"><label for="sensitivity">LOOK SENSITIVITY</label><input id="sensitivity" type="range" min="1" max="10" value="5"></div><div class="setting"><label for="quality">VISUAL QUALITY</label><select id="quality"><option>Low</option><option selected>Medium</option><option>High</option><option>Ultra</option></select></div><p>WASD move <span>•</span> Mouse look <span>•</span> E interact <span>•</span> F lantern</p></div></div>
+    <div id="ending" class="screen hidden"><div class="ending-copy"><div class="eyebrow">BLACKTHORN ESTATE — FRONT STEPS</div><p id="ending-line">The rain has stopped.</p><h1>THE LAST<br><em>INHERITANCE</em></h1><div class="gunshot">—</div><button id="restart" class="text-button">BEGIN AGAIN ↗</button></div></div>
+    <div id="mobile-controls"><div id="joystick"><div id="joy-knob"></div></div><div class="mobile-actions"><button id="mobile-run">RUN</button><button id="mobile-crouch">CROUCH</button><button id="mobile-interact">E</button></div><div id="look-pad"></div></div>
+    <div id="loading" class="loading"><div class="load-mark">✣</div><span>THE HOUSE IS WAKING</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
